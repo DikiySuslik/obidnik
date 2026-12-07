@@ -1,6 +1,6 @@
 'use strict';
 /* ============ ДАННЫЕ ============ */
-var STORAGE_KEY = 'obidnik_v1';
+var STORAGE_KEY = 'obidnik_v2'; // v2: чистый старт без демо-обид
 var DRAMA = [
   { n:1, label:'🙄', text:'Мелочь' },
   { n:2, label:'😤', text:'Замечено' },
@@ -55,7 +55,7 @@ function deadlineOf(g) { return g.ts + (g.limitDays || 7) * DAY; }
 function daysLeft(g) { return Math.ceil((deadlineOf(g) - Date.now()) / DAY); }
 function isExpired(g) { return g.status === 'active' && Date.now() > deadlineOf(g); }
 
-/* эскалация просроченных обид (драма +1, максимум 5) */
+/* раз в минуту: эскалация просроченных обид (драма +1, максимум 5) */
 function checkEscalation() {
   var changed = false, escalated = [];
   state.grudges.forEach(function(g){
