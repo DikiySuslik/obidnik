@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дневник обид — Официальный реестр косяков и недопониманий</title>
+<meta name="description" content="Шуточный трекер обид: подозреваемые, протоколы нарушений, суд обид и амнистии.">
+<meta name="theme-color" content="#E85D8A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Обиды">
+<style>
+  :root { --cream:#FFF6EF; --blush:#FFD9E1; --rose:#E85D8A; --bordo:#7A2440; --petal:#FFEAF0; --shadow:0 4px 20px rgba(232,93,138,.15); }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0; }
+  body { font-family:'Comfortaa','Segoe UI',Verdana,sans-serif; background:linear-gradient(160deg,#FFF6EF 0%,#FFEAF0 60%,#FFD9E1 100%); min-height:100vh; color:var(--bordo); }
+  .app { max-width:430px; margin:0 auto; padding:0 16px 96px; }
+  header { text-align:center; padding:32px 0 16px; }
+  .kicker { font-size:10px; letter-spacing:.25em; text-transform:uppercase; color:var(--rose); font-weight:700; }
+  h1 { font-family:Georgia,'Times New Roman',serif; font-size:30px; margin-top:4px; }
+  .sub { font-size:11px; opacity:.5; margin-top:4px; }
+  .stats { display:flex; justify-content:center; gap:14px; margin-top:16px; }
+  .stat { background:rgba(255,255,255,.7); border-radius:16px; padding:8px 16px; box-shadow:var(--shadow); }
+  .stat b { display:block; font-family:Georgia,serif; font-size:20px; color:var(--rose); }
+  .stat span { font-size:9px; letter-spacing:.12em; text-transform:uppercase; opacity:.5; }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tabs button { flex:1; }
+  button { font-family:inherit; border:none; cursor:pointer; border-radius:999px; padding:9px 14px; font-size:12px; background:rgba(255,255,255,.6); color:var(--bordo); transition:all .15s; }
+  button:hover { background:var(--petal); }
+  button.on { background:var(--bordo); color:#fff; }
+  button.primary { background:var(--rose); color:#fff; font-weight:700; box-shadow:var(--shadow); }
+  button.primary:hover { background:var(--bordo); }
+  button.ghost { background:transparent; opacity:.5; }
+  button:disabled { opacity:.35; cursor:default; }
+  .full { width:100%; border-radius:16px; padding:12px; font-size:13px; font-weight:700; margin-bottom:12px; }
+  .card { position:relative; background:rgba(255,255,255,.8); border-radius:16px; padding:16px; box-shadow:var(--shadow); margin-bottom:12px; animation:slide .3s ease-out; }
+  .card.forgiven { opacity:.7; }
+  @keyframes slide { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+  @keyframes pop { 0%{transform:scale(0);opacity:0} 70%{transform:scale(1.25)} 100%{transform:scale(1);opacity:1} }
+  @keyframes burst { 0%{transform:scale(.5);opacity:1} 100%{transform:scale(2.4);opacity:0} }
+  .row { display:flex; gap:12px; align-items:flex-start; }
+  .avatar { width:40px; height:40px; border-radius:50%; background:var(--petal); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .avatar.big { width:48px; height:48px; font-size:26px; }
+  .grow { flex:1; min-width:0; }
+  .pno { font-size:10px; text-transform:uppercase; letter-spacing:.15em; color:var(--rose); font-weight:700; }
+  .reason { font-weight:700; font-size:14px; line-height:1.35; margin-top:4px; }
+  .who { font-size:12px; opacity:.6; margin-top:4px; }
+  .when { font-size:10px; opacity:.4; margin-top:4px; }
+  .price { display:inline-block; margin-top:8px; font-size:11px; background:rgba(255,217,225,.6); padding:4px 8px; border-radius:8px; }
+  .cardfoot { display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:12px; border-top:1px solid var(--blush); }
+  .stamp { position:absolute; right:12px; top:12px; transform:rotate(-12deg); border:3px double var(--bordo); color:var(--bordo); text-transform:uppercase; letter-spacing:.15em; font-size:10px; font-weight:700; padding:4px 8px; border-radius:4px; opacity:.85; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { padding:8px 12px; font-size:12px; background:var(--petal); }
+  .chip.on { background:var(--bordo); color:#fff; }
+  .filters { display:flex; gap:8px; margin-bottom:12px; align-items:center; }
+  .filters .chip { padding:6px 12px; font-size:11px; }
+  form.card label { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.15em; color:var(--rose); font-weight:700; margin:14px 0 8px; }
+  form.card label:first-child { margin-top:0; }
+  textarea, input[type=text] { width:100%; background:var(--cream); border:none; border-radius:12px; padding:12px; font-family:inherit; font-size:13px; color:var(--bordo); resize:none; }
+  textarea:focus, input:focus { outline:2px solid var(--rose); }
+  ::placeholder { color:rgba(122,36,64,.35); }
+  .drama { display:flex; justify-content:space-between; gap:4px; }
+  .drama button { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 2px; border-radius:12px; font-size:9px; background:rgba(255,255,255,.6); }
+  .drama button .em { font-size:20px; }
+  .drama button.on { background:var(--rose); color:#fff; transform:scale(1.08); box-shadow:var(--shadow); }
+  .dice { background:none; font-size:11px; color:var(--rose); padding:4px; margin-top:4px; opacity:1; }
+  .dice:hover { background:none; color:var(--bordo); }
+  .btnrow { display:flex; gap:8px; margin-top:16px; }
+  .btnrow .primary { flex:1; }
+  .empty { text-align:center; padding:40px 20px; font-size:13px; opacity:.4; line-height:1.8; background:rgba(255,255,255,.4); border-radius:16px; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--bordo); color:#fff; font-size:12px; padding:10px 18px; border-radius:999px; box-shadow:0 2px 10px rgba(122,36,64,.25); animation:pop .35s ease-out; z-index:50; white-space:nowrap; }
+  .heart-burst { position:absolute; left:50%; top:40%; font-size:28px; animation:burst .8s ease-out forwards; pointer-events:none; }
+  .count { text-align:center; }
+  .count b { display:block; font-family:Georgia,serif; font-size:18px; color:var(--rose); }
+  .count span { font-size:9px; text-transform:uppercase; letter-spacing:.12em; opacity:.4; }
+  .susrow { display:flex; gap:12px; align-items:center; }
+  .emojigrid { display:flex; flex-wrap:wrap; gap:8px; }
+  .emojigrid button { width:40px; height:40px; border-radius:50%; font-size:20px; padding:0; background:var(--petal); }
+  .emojigrid button.on { background:var(--rose); transform:scale(1.1); }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+</body>
+</html>
