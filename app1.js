@@ -31,20 +31,7 @@ var PRICE_IDEAS = ['Куплю кофе','Цветы без повода','100 �
 var EMOJIS = ['🤴','🦊','🐱','👑','💘','🌸','🐸','🦄','🍓','🫶','😼','🐰','🧁','🍒','🫠'];
 
 function seedData() {
-  var now = Date.now(), day = 86400000;
-  return {
-    suspects: [
-      { id:'s1', name:'Любимый', emoji:'🤴', note:'Главный подозреваемый' },
-      { id:'s2', name:'Подруга Лена', emoji:'🦊', note:'Подельщик(ца) интриг' },
-      { id:'s3', name:'Кот Барсик', emoji:'🐱', note:'Холоден и недоступен' },
-    ],
-    grudges: [
-      { id:'g1', suspectId:'s1', reason:'Не ответил(а) на «я скучаю» целые сутки', drama:4, price:'Официальные цветы', status:'active', ts: now - day*3, forgivenTs:null },
-      { id:'g2', suspectId:'s3', reason:'Лёг на человека, когда не хотелось', drama:2, price:'Пожалуйста, навсегда', status:'active', ts: now - day, forgivenTs:null },
-      { id:'g3', suspectId:'s2', reason:'Сказал(а), что мой план «нереалистичен»', drama:3, price:'Серенада под окном', status:'forgiven', ts: now - day*5, forgivenTs: now - day*4 },
-      { id:'g4', suspectId:'s1', reason:'Выбрал(а) пиццу с ананасами', drama:5, price:'Разрыв отношений (обжалованию не подлежит)', status:'active', ts: now - day*0.2, forgivenTs:null },
-    ],
-  };
+  return { suspects: [], grudges: [] };
 }
 function loadState() {
   try {
