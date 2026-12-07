@@ -1,5 +1,5 @@
 /* Дневник обид — service worker: офлайн-кэш */
-var CACHE = 'obidnik-v2';
+var CACHE = 'obidnik-v3';
 var ASSETS = [
   './',
   './index.html',
