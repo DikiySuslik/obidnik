@@ -69,7 +69,9 @@ function renderFeed() {
     return ui.filter==='all' ? true : g.status===ui.filter;
   });
   if (visible.length === 0) {
-    h += '<div class="empty">Здесь чисто. Слишком чисто…<br>Подозрительно чисто. 🧐</div>';
+    h += state.suspects.length === 0
+      ? '<div class="empty">Реестр пуст. Идеально?<br>Не верим. Начни с внесения подозреваемого — вкладка «Подозреваемые». 🧐</div>'
+      : '<div class="empty">Здесь чисто. Слишком чисто…<br>Подозрительно чисто. 🧐</div>';
   } else {
     visible.forEach(function(g){ h += renderGrudgeCard(g); });
   }
@@ -187,7 +189,7 @@ function renderDossier() {
   var avg = mine.length ? (mine.reduce(function(a,g){ return a+g.drama; },0)/mine.length) : 0;
 
   var h = '<div style="position:fixed;inset:0;background:rgba(122,36,64,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0" data-a="closeDossier">'
-    + '<div class="card" style="max-width:430px;width:100%;margin:0;border-radius:20px 20px 0 0;max-height:88vh;overflow-y:auto" onclick="event.stopPropagation()">'
+    + '<div class="card" style="max-width:430px;width:100%;margin:0;border-radius:20px 20px 0 0;max-height:88vh;overflow-y:auto;background:#FFF6EF;box-shadow:0 -8px 40px rgba(122,36,64,.35);animation:slide .25s ease-out" onclick="event.stopPropagation()">'
     + '<div style="text-align:center;padding:8px 0 16px">'
     + '<div style="font-size:44px">'+s.emoji+'</div>'
     + '<div class="pno" style="font-size:13px;text-transform:none;letter-spacing:0;font-family:Georgia,serif;font-size:22px">'+esc(s.name)+'</div>'
@@ -218,8 +220,8 @@ function renderDossier() {
     });
   }
 
-  h += '<div class="btnrow">'
-    + '<button class="primary" data-a="dossierAdd" data-v="'+s.id+'">+ Обида на '+esc(s.name)+'</button>'
+  h += '<div class="btnrow" style="position:sticky;bottom:0;background:#FFF6EF;padding:12px 0 16px;margin-top:12px">'
+    + '<button class="primary" style="padding:14px" data-a="dossierAdd" data-v="'+s.id+'">+ Обида на '+esc(s.name)+'</button>'
     + '</div>'
     + '<div class="btnrow" style="margin-top:8px"><button class="ghost" style="width:100%" data-a="closeDossier">Закрыть дело</button></div>'
     + '</div></div>';
