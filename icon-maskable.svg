@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FFEAF0"/>
+  <g transform="rotate(-12 256 276)">
+    <rect x="136" y="226" width="240" height="100" rx="12" fill="none" stroke="#7A2440" stroke-width="11"/>
+    <text x="256" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="bold" fill="#7A2440">ОБИДА</text>
+  </g>
+  <text x="256" y="190" text-anchor="middle" font-size="110">💔</text>
+</svg>

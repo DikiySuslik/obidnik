@@ -1,0 +1,16 @@
+{
+  "name": "Дневник обид — реестр косяков",
+  "short_name": "Обиды",
+  "description": "Шуточный трекер обид: подозреваемые, протоколы нарушений, суд обид и амнистии.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6EF",
+  "theme_color": "#E85D8A",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
